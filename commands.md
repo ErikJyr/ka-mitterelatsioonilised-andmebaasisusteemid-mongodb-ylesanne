@@ -91,3 +91,20 @@ db.products.updateMany({ category: "phone" }, { $set: { inStock: false } })
 db.products.deleteOne({ name: "Kevade" })
 db.products.deleteMany({ category: "book" })
 ```
+
+## Valideerimine
+
+```js
+db.createCollection("products", {
+  validator: {
+    $jsonSchema: {
+      required: ["name", "price"],
+      properties: {
+        name: { bsonType: "string" },
+        price: { bsonType: "number", minimum: 0 }
+      }
+    }
+  }
+})
+db.products.createIndex({ name: 1 }, { unique: true }) // nimi peab olema unikaalne
+```
